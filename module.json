@@ -46,7 +46,8 @@
         "id": "cthack",
         "type": "system",
         "compatibility": {
-          "verified": "6.0.1"
+          "minimum": "6.4.0",
+          "verified": "7.0.0"
         }
       }
     ]

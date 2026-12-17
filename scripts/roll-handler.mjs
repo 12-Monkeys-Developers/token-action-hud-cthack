@@ -44,8 +44,7 @@ export function createRollHandler(api) {
     async #handleWeapon(actor, itemId) {
       const item = actor.items.get(itemId)
       if (!item) return
-      const saveId = this.action.system.saveId
-      return await actor.rollSave(saveId, { isWeaponRoll: true, itemName: item.name })
+      return await actor.rollWeapon(item)
     }
 
     async #handleAttack(actor, itemId) {

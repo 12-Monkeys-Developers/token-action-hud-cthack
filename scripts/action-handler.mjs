@@ -1,6 +1,5 @@
 export let ActionHandler = null
 
-const MELEE_RANGES = new Set(["contact", "contactNear", "3str"])
 const RESOURCE_IDS = new Set(["flashlights", "smokes", "sanity", "wealthDice", "hitDice", "miscellaneous"])
 
 export function createActionHandler(api) {
@@ -65,7 +64,6 @@ export function createActionHandler(api) {
       const weapons = this.actor.items.filter((i) => i.type === "weapon")
       const actions = weapons.map((weapon) => {
         const range = weapon.system.range
-        const saveId = MELEE_RANGES.has(range) ? "str" : "dex"
         const rangeLabel = range ? game.i18n.localize(SYSTEM.RANGE[range]?.label ?? "") : ""
         return {
           id: `weapons-${weapon.id}`,
@@ -74,7 +72,7 @@ export function createActionHandler(api) {
           info1: weapon.system.dice ? { text: weapon.system.dice } : undefined,
           info2: rangeLabel ? { text: rangeLabel } : undefined,
           tooltip: weapon.system.description ? { content: weapon.system.description, direction: "UP" } : undefined,
-          system: { actionType: "weapon", actionId: weapon.id, saveId },
+          system: { actionType: "weapon", actionId: weapon.id },
         }
       })
       this.addActions(actions, { id: "weapons", type: "system" })

@@ -34,8 +34,8 @@ Pour un personnage, le HUD permet d’accéder rapidement aux actions suivantes 
   - Liste toutes les armes du personnage.
   - Affiche les dés de l’arme et sa portée si disponible.
   - Le jet utilise automatiquement la bonne sauvegarde selon l’arme :
-    - **FOR** pour les armes de contact (distance : contact, contact/proche, 3*FOR)
-    - **DEX** pour les autres armes
+    - **FOR** pour les armes sans portée
+    - **DEX** pour les armes avec une portée
 
 - **Objets utilisables**
   - Liste les objets utilisables ayant des dés ou un effet exploitable.
